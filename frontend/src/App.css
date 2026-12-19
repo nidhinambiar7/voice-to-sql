@@ -1,0 +1,257 @@
+/* frontend/src/App.css */
+
+.App {
+  text-align: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.App-header {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Voice Section */
+.voice-section {
+  margin-bottom: 30px;
+  padding: 20px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+}
+
+.voice-button {
+  background: #ff6b6b;
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 1.2rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 20px;
+}
+
+.voice-button:hover {
+  background: #ff5252;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255,107,107,0.4);
+}
+
+.voice-button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.voice-button.listening {
+  background: #4ecdc4;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* Voice Tips */
+.voice-tips {
+  margin: 15px 0;
+  padding: 10px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.voice-tips p {
+  margin: 0;
+  color: rgba(255,255,255,0.8);
+}
+
+/* Text Input Section */
+.text-input-section {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.text-input {
+  padding: 12px 20px;
+  font-size: 1rem;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 25px;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  min-width: 300px;
+}
+
+.text-input::placeholder {
+  color: rgba(255,255,255,0.7);
+}
+
+.text-input:focus {
+  outline: none;
+  border-color: #4ecdc4;
+  box-shadow: 0 0 10px rgba(78,205,196,0.3);
+}
+
+/* Loading State */
+.loading {
+  margin: 20px 0;
+  padding: 20px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  animation: fadeIn 0.5s ease-in;
+}
+
+.loading p {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+/* Error Display */
+.error {
+  margin: 20px 0;
+  padding: 15px;
+  background: rgba(255,0,0,0.2);
+  border: 2px solid rgba(255,0,0,0.3);
+  border-radius: 10px;
+  animation: fadeIn 0.5s ease-in;
+}
+
+/* Transcript Display */
+.transcript {
+  margin: 20px 0;
+  padding: 20px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  border-left: 4px solid #4ecdc4;
+}
+
+.transcript h3 {
+  margin-top: 0;
+  color: #4ecdc4;
+}
+
+.transcript p {
+  font-size: 1.1rem;
+  font-style: italic;
+  margin: 10px 0 0 0;
+}
+
+/* SQL Query Display */
+.sql-query {
+  margin: 20px 0;
+  padding: 20px;
+  background: rgba(0,0,0,0.3);
+  border-radius: 10px;
+  border-left: 4px solid #ff6b6b;
+}
+
+.sql-query h3 {
+  margin-top: 0;
+  color: #ff6b6b;
+}
+
+.sql-query pre {
+  background: rgba(0,0,0,0.5);
+  padding: 15px;
+  border-radius: 5px;
+  font-family: 'Courier New', monospace;
+  font-size: 1rem;
+  overflow-x: auto;
+  text-align: left;
+  margin: 10px 0 0 0;
+}
+
+/* Results Display */
+.results {
+  margin: 20px 0;
+  padding: 20px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  border-left: 4px solid #45b7d1;
+}
+
+.results h3 {
+  margin-top: 0;
+  color: #45b7d1;
+}
+
+.table-container {
+  overflow-x: auto;
+  margin-top: 15px;
+}
+
+.results-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(255,255,255,0.9);
+  color: #333;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.results-table th {
+  background: #45b7d1;
+  color: white;
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+}
+
+.results-table td {
+  padding: 12px;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.results-table tr:nth-child(even) {
+  background: rgba(0,0,0,0.05);
+}
+
+.results-table tr:hover {
+  background: rgba(69,183,209,0.1);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .App-header {
+    padding: 15px;
+  }
+  
+  h1 {
+    font-size: 2rem;
+  }
+  
+  .text-input {
+    min-width: 250px;
+  }
+  
+  .results-table {
+    font-size: 0.9rem;
+  }
+  
+  .results-table th,
+  .results-table td {
+    padding: 8px;
+  }
+}
